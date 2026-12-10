@@ -47,6 +47,15 @@
     "userPoolMinCount": {
       "value": ${USER_POOL_MIN_COUNT}
     },
+    "systemPoolVmSize": {
+      "value": "${AKS_SYSTEM_POOL_VM_SIZE}"
+    },
+    "userPoolVmSize": {
+      "value": "${AKS_USER_POOL_VM_SIZE}"
+    },
+    "repoCachePoolVmSize": {
+      "value": "${AKS_REPO_CACHE_POOL_VM_SIZE}"
+    },
     "repoCachePoolEnabled": {
       "value": ${WORKSPACES_ENABLED}
     },

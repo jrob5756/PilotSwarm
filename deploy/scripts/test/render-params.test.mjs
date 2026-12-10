@@ -166,5 +166,19 @@ test("real base-infra template renders the node-pool settings: the repocache poo
     for (const count of ["0", "11", "2x", "-1"]) {
       assert.throws(() => render({ USER_POOL_MIN_COUNT: count }), /USER_POOL_MIN_COUNT must be a whole number from 1 to 10/);
     }
+    // Node sizes: empty or missing keeps the defaults; a set value overrides.
+    for (const value of ["", undefined]) {
+      const params = render({ AKS_SYSTEM_POOL_VM_SIZE: value, AKS_USER_POOL_VM_SIZE: value, AKS_REPO_CACHE_POOL_VM_SIZE: value });
+      assert.equal(params.systemPoolVmSize.value, "Standard_D2ds_v5");
+      assert.equal(params.userPoolVmSize.value, "Standard_D4ds_v5");
+      assert.equal(params.repoCachePoolVmSize.value, "Standard_D4ds_v5");
+    }
+    const sized = render({ AKS_SYSTEM_POOL_VM_SIZE: " Standard_D2ads_v5 ", AKS_USER_POOL_VM_SIZE: "Standard_D4ads_v5", AKS_REPO_CACHE_POOL_VM_SIZE: "Standard_D8ads_v5" });
+    assert.equal(sized.systemPoolVmSize.value, "Standard_D2ads_v5");
+    assert.equal(sized.userPoolVmSize.value, "Standard_D4ads_v5");
+    assert.equal(sized.repoCachePoolVmSize.value, "Standard_D8ads_v5");
+    for (const value of ["D4ads_v5", "Standard_D4\"x", "Standard D4"]) {
+      assert.throws(() => render({ AKS_USER_POOL_VM_SIZE: value }), /AKS_USER_POOL_VM_SIZE must be an Azure VM size/);
+    }
   });
 });

@@ -362,7 +362,7 @@ export function resolveLocalDeploymentPrincipal(env) {
     ["ad", "signed-in-user", "show", "--query", "{id:id, upn:userPrincipalName}", "-o", "json"],
     { capture: true, allowFail: true },
   );
-  if (probe.status !== 0) return null;
+  if (probe.status !== 0) return resolvePrincipalFromArmToken();
   let parsed;
   try {
     parsed = JSON.parse(probe.stdout);
@@ -371,6 +371,37 @@ export function resolveLocalDeploymentPrincipal(env) {
   }
   if (!parsed?.id) return null;
   return { id: parsed.id, type: "User", label: parsed.upn || parsed.id };
+}
+
+// Microsoft Graph can be unavailable to the CLI even for a user login, for
+// example under a Conditional Access token-protection policy. The ARM token
+// carries the same object ID, so read it from there instead.
+function resolvePrincipalFromArmToken() {
+  const token = run(
+    "az",
+    ["account", "get-access-token", "--query", "accessToken", "-o", "tsv"],
+    { capture: true, allowFail: true },
+  );
+  if (token.status !== 0) return null;
+  const principal = userPrincipalFromAccessToken(token.stdout);
+  if (principal) log("info", `[principal] Graph unavailable; using object ID from the ARM token for ${principal.label}`);
+  return principal;
+}
+
+// Returns the user principal named by a JWT access token, or null for
+// service principals, managed identities and malformed tokens.
+export function userPrincipalFromAccessToken(token) {
+  const payload = String(token || "").trim().split(".")[1];
+  if (!payload) return null;
+  let claims;
+  try {
+    claims = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+  if (claims?.idtyp !== "user" || typeof claims.oid !== "string") return null;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(claims.oid)) return null;
+  return { id: claims.oid, type: "User", label: claims.upn || claims.unique_name || claims.oid };
 }
 
 // Ensure the resource group exists before an RG-scoped deployment. Idempotent

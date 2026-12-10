@@ -12,18 +12,21 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { deploysPostgres } from "./database-env.mjs";
 import { workspacesEnabled } from "./workspaces.mjs";
-import { aksEntraIdAuth, userPoolMinCount } from "./aks-env.mjs";
+import { aksEntraIdAuth, aksVmSize, userPoolMinCount } from "./aks-env.mjs";
 
 const PLACEHOLDER_RE = /\$\{([A-Z_][A-Z0-9_]*)\}/g;
 
-// Keys rendered unquoted as a JSON boolean or number: each is normalized and
-// checked here, so a value like " TRUE " or "2x" fails with its own message
-// instead of as broken JSON.
+// Keys normalized and checked here, so a value like " TRUE " or "2x" fails
+// with its own message instead of as broken JSON, and an optional key that an
+// older env file lacks gets its default.
 const NORMALIZED_KEYS = {
   DEPLOY_POSTGRES: deploysPostgres,
   WORKSPACES_ENABLED: workspacesEnabled,
   USER_POOL_MIN_COUNT: userPoolMinCount,
   AKS_ENTRA_ID_AUTH: aksEntraIdAuth,
+  AKS_SYSTEM_POOL_VM_SIZE: aksVmSize("AKS_SYSTEM_POOL_VM_SIZE"),
+  AKS_USER_POOL_VM_SIZE: aksVmSize("AKS_USER_POOL_VM_SIZE"),
+  AKS_REPO_CACHE_POOL_VM_SIZE: aksVmSize("AKS_REPO_CACHE_POOL_VM_SIZE"),
 };
 
 // Render <module>.params.template.json against an env map.

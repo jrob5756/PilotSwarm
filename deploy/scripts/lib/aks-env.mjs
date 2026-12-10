@@ -12,11 +12,35 @@
 //                         cluster. Older env files without the key keep the
 //                         cluster as it is (false).
 //
+//   AKS_SYSTEM_POOL_VM_SIZE, AKS_USER_POOL_VM_SIZE, AKS_REPO_CACHE_POOL_VM_SIZE
+//                         node pool VM sizes. Empty or missing keeps the
+//                         defaults below; set them when a subscription
+//                         does not allow a default size in its region.
+//
 // The `repocache` pool follows WORKSPACES_ENABLED (lib/workspaces.mjs).
 //
 // No I/O; no import of common.mjs (it imports this).
 
 export const AKS_ENV_DEFAULTS = Object.freeze({ USER_POOL_MIN_COUNT: "1", AKS_ENTRA_ID_AUTH: "false" });
+
+export const AKS_VM_SIZE_DEFAULTS = Object.freeze({
+  AKS_SYSTEM_POOL_VM_SIZE: "Standard_D2ds_v5",
+  AKS_USER_POOL_VM_SIZE: "Standard_D4ds_v5",
+  AKS_REPO_CACHE_POOL_VM_SIZE: "Standard_D4ds_v5",
+});
+
+export function aksVmSize(key) {
+  if (!Object.hasOwn(AKS_VM_SIZE_DEFAULTS, key)) throw new Error(`Unknown AKS VM size key '${key}'.`);
+  return (env) => {
+    const raw = env?.[key];
+    const value = String(raw ?? "").trim();
+    if (value === "") return AKS_VM_SIZE_DEFAULTS[key];
+    if (!/^Standard_[A-Za-z0-9_]+$/.test(value)) {
+      throw new Error(`${key} must be an Azure VM size such as Standard_D4ads_v5, not '${raw}'.`);
+    }
+    return value;
+  };
+}
 
 export function aksEntraIdAuth(env) {
   const raw = env?.AKS_ENTRA_ID_AUTH;

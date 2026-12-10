@@ -91,6 +91,15 @@ param horizonDbEnabled bool = false
 @maxValue(10)
 param userPoolMinCount int = 1
 
+@description('System node pool VM size. Follows AKS_SYSTEM_POOL_VM_SIZE.')
+param systemPoolVmSize string = 'Standard_D2ds_v5'
+
+@description('User node pool VM size. Follows AKS_USER_POOL_VM_SIZE.')
+param userPoolVmSize string = 'Standard_D4ds_v5'
+
+@description('VM size of the repocache pool. Follows AKS_REPO_CACHE_POOL_VM_SIZE.')
+param repoCachePoolVmSize string = 'Standard_D4ds_v5'
+
 @description('Sign-in to the AKS API with Microsoft Entra ID and Azure RBAC for Kubernetes. Follows AKS_ENTRA_ID_AUTH. The deployment principal gets a cluster admin role. AKS cannot turn this off again on a cluster.')
 param aksEntraIdAuthEnabled bool = false
 
@@ -439,6 +448,9 @@ module Aks './aks.bicep' = {
     availabilityZones: availabilityZones
     logAnalyticsWorkspaceResourceId: LogAnalytics.outputs.workspaceId
     userPoolMinCount: userPoolMinCount
+    systemPoolVmSize: systemPoolVmSize
+    userPoolVmSize: userPoolVmSize
+    repoCachePoolVmSize: repoCachePoolVmSize
     repoCachePoolEnabled: repoCachePoolEnabled
     entraIdAuthEnabled: aksEntraIdAuthEnabled
     deploymentPrincipalId: localDeploymentPrincipalId

@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { prepareGithubEnv } from "../prepare-github-env.mjs";
-import { resolveLocalDeploymentPrincipal } from "../lib/deploy-bicep.mjs";
+import { resolveLocalDeploymentPrincipal, userPrincipalFromAccessToken } from "../lib/deploy-bicep.mjs";
 
 const subscriptionId = "11111111-1111-1111-1111-111111111111";
 const tenantId = "22222222-2222-2222-2222-222222222222";
@@ -91,6 +91,16 @@ test("OIDC deployment principal resolves without a signed-in human", () => {
     id: principalId, type: "ServicePrincipal", label: "deployment service principal",
   });
   assert.throws(() => resolveLocalDeploymentPrincipal({ DEPLOY_PRINCIPAL_ID: "not-an-id" }), /object ID/);
+});
+
+test("user principal is read from an ARM token when Graph is unavailable", () => {
+  const jwt = (claims) => `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s`;
+  assert.deepEqual(userPrincipalFromAccessToken(jwt({ idtyp: "user", oid: principalId, upn: "u@example.invalid" })), {
+    id: principalId, type: "User", label: "u@example.invalid",
+  });
+  assert.equal(userPrincipalFromAccessToken(jwt({ idtyp: "app", oid: principalId })), null);
+  assert.equal(userPrincipalFromAccessToken(jwt({ idtyp: "user", oid: "not-an-id" })), null);
+  assert.equal(userPrincipalFromAccessToken("not-a-jwt"), null);
 });
 
 test("existing default-admin policy works with no allowlists and preserves authentication gates", (t) => {
