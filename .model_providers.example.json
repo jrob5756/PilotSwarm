@@ -5,9 +5,9 @@
             "type": "github",
             "models": [
                 {
-                    "name": "claude-opus-5",
-                    "description": "Claude Opus 5.0. Newest flagship Claude through GitHub Copilot — deepest reasoning for the hardest, longest-horizon tasks.",
-                    "cost": "high",
+                    "name": "claude-sonnet-5.5",
+                    "description": "Claude Sonnet 5.5 (Anthropic) through GitHub Copilot — balanced everyday model; up to 936K tokens of context.",
+                    "cost": "medium",
                     "supportedReasoningEfforts": [
                         "low",
                         "medium",
@@ -27,9 +27,9 @@
                     }
                 },
                 {
-                    "name": "claude-opus-4.8",
-                    "description": "Claude Opus 4.8. Most capable Claude option for the hardest analysis and reasoning tasks through GitHub Copilot.",
-                    "cost": "high",
+                    "name": "claude-sonnet-5",
+                    "description": "Claude Sonnet 5 (Anthropic) through GitHub Copilot — balanced everyday model; up to 936K tokens of context.",
+                    "cost": "medium",
                     "supportedReasoningEfforts": [
                         "low",
                         "medium",
@@ -49,10 +49,148 @@
                     }
                 },
                 {
-                    "name": "gpt-6-astra",
-                    "description": "GPT-6 Astra via GitHub Copilot. 272K default or 872K extended prompt budget within a 1M-token total context window.",
+                    "name": "claude-opus-5.5",
+                    "description": "Claude Opus 5.5 (Anthropic) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 1M tokens of context.",
                     "cost": "high",
                     "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 200000,
+                        "long_context": 1000000
+                    }
+                },
+                {
+                    "name": "claude-haiku-5.5",
+                    "description": "Claude Haiku 5.5 (Anthropic) through GitHub Copilot — fast and inexpensive; up to 936K tokens of context.",
+                    "cost": "low",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 100000,
+                        "long_context": 936000
+                    }
+                },
+                {
+                    "name": "claude-haiku-4.5",
+                    "description": "Claude Haiku 4.5 (Anthropic) through GitHub Copilot — fast and inexpensive; up to 136K tokens of context.",
+                    "cost": "low"
+                },
+                {
+                    "name": "gpt-6.2-sol",
+                    "description": "GPT-6.2 Sol (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 1.05M tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 1050000
+                    }
+                },
+                {
+                    "name": "gpt-6.2-astra",
+                    "description": "GPT-6.2 Astra (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 1.05M tokens of context.",
+                    "cost": "high",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 1050000
+                    }
+                },
+                {
+                    "name": "gpt-6.1-terra",
+                    "description": "GPT-6.1 Terra (OpenAI) through GitHub Copilot — balanced everyday model; up to 1M tokens of context.",
+                    "cost": "low",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 1000000
+                    }
+                },
+                {
+                    "name": "gpt-6.1-sol",
+                    "description": "GPT-6.1 Sol (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 922K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 922000
+                    }
+                },
+                {
+                    "name": "gpt-6-sol",
+                    "description": "GPT-6 Sol (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 872K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "none",
                         "low",
                         "medium",
                         "high",
@@ -71,9 +209,9 @@
                     }
                 },
                 {
-                    "name": "gpt-5.6-sol",
-                    "description": "GPT-5.6 Sol via GitHub Copilot. High-capability GPT-5.6 variant for advanced reasoning and coding; ~1M-token context.",
-                    "cost": "high",
+                    "name": "gpt-6-luna",
+                    "description": "GPT-6 Luna (OpenAI) through GitHub Copilot — fast and inexpensive; up to 872K tokens of context.",
+                    "cost": "low",
                     "supportedReasoningEfforts": [
                         "none",
                         "low",
@@ -87,69 +225,16 @@
                         "default",
                         "long_context"
                     ],
-                    "defaultContextTier": "default"
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 872000
+                    }
                 },
                 {
-                    "name": "gpt-5.6-sol-fast",
-                    "description": "GPT-5.6 Sol Fast (internal only) via GitHub Copilot. Same capability tier and ~921K-token window as Sol, tuned for lower latency; costs about twice Sol per token.",
+                    "name": "gpt-6-astra",
+                    "description": "GPT-6 Astra (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 1.05M tokens of context.",
                     "cost": "high",
-                    "supportedReasoningEfforts": [
-                        "none",
-                        "low",
-                        "medium",
-                        "high",
-                        "xhigh",
-                        "max"
-                    ],
-                    "defaultReasoningEffort": "medium",
-                    "supportedContextTiers": [
-                        "default",
-                        "long_context"
-                    ],
-                    "defaultContextTier": "default"
-                },
-                {
-                    "name": "gpt-5.6-luna",
-                    "description": "GPT-5.6 Luna via GitHub Copilot. High-capability GPT-5.6 variant for advanced reasoning and coding; ~1M-token context.",
-                    "cost": "high",
-                    "supportedReasoningEfforts": [
-                        "none",
-                        "low",
-                        "medium",
-                        "high",
-                        "xhigh",
-                        "max"
-                    ],
-                    "defaultReasoningEffort": "medium",
-                    "supportedContextTiers": [
-                        "default",
-                        "long_context"
-                    ],
-                    "defaultContextTier": "default"
-                },
-                {
-                    "name": "gpt-5.6-terra",
-                    "description": "GPT-5.6 Terra via GitHub Copilot. High-capability GPT-5.6 variant for advanced reasoning and coding; ~1M-token context.",
-                    "cost": "high",
-                    "supportedReasoningEfforts": [
-                        "none",
-                        "low",
-                        "medium",
-                        "high",
-                        "xhigh",
-                        "max"
-                    ],
-                    "defaultReasoningEffort": "medium",
-                    "supportedContextTiers": [
-                        "default",
-                        "long_context"
-                    ],
-                    "defaultContextTier": "default"
-                },
-                {
-                    "name": "claude-sonnet-5",
-                    "description": "Claude Sonnet 5. Latest Sonnet — strong all-rounder with improved reasoning and coding over 4.6.",
-                    "cost": "medium",
                     "supportedReasoningEfforts": [
                         "low",
                         "medium",
@@ -164,8 +249,239 @@
                     ],
                     "defaultContextTier": "default",
                     "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 1050000
+                    }
+                },
+                {
+                    "name": "gpt-5.6-sol",
+                    "description": "GPT-5.6 Sol (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 922K tokens of context.",
+                    "cost": "high",
+                    "supportedReasoningEfforts": [
+                        "none",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 922000
+                    }
+                },
+                {
+                    "name": "gpt-5.6-luna",
+                    "description": "GPT-5.6 Luna (OpenAI) through GitHub Copilot — fast and inexpensive; up to 922K tokens of context.",
+                    "cost": "low",
+                    "supportedReasoningEfforts": [
+                        "none",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 200000,
+                        "long_context": 922000
+                    }
+                },
+                {
+                    "name": "gpt-5.3-codex",
+                    "description": "GPT-5.3-Codex (OpenAI) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 272K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh"
+                    ],
+                    "defaultReasoningEffort": "medium"
+                },
+                {
+                    "name": "mai-code-2-flash",
+                    "description": "MAI Code 2 Flash (Microsoft) through GitHub Copilot — fast and inexpensive; up to 922K tokens of context.",
+                    "cost": "low",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium"
+                },
+                {
+                    "name": "mai-code-2",
+                    "description": "MAI Code 2 (Microsoft) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 922K tokens of context.",
+                    "cost": "low",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium"
+                },
+                {
+                    "name": "mai-code-1.1-flash",
+                    "description": "MAI-Code-1.1-Flash (Microsoft) through GitHub Copilot — fast and inexpensive; up to 128K tokens of context.",
+                    "cost": "low",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "defaultReasoningEffort": "medium"
+                },
+                {
+                    "name": "grok-4.7",
+                    "description": "Grok 4.7 (xAI) through GitHub Copilot — balanced everyday model; up to 372K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 200000,
+                        "long_context": 372000
+                    }
+                },
+                {
+                    "name": "grok-4.6",
+                    "description": "Grok 4.6 (xAI) through GitHub Copilot — balanced everyday model; up to 372K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 200000,
+                        "long_context": 372000
+                    }
+                },
+                {
+                    "name": "gpt-5.6-sol-fast",
+                    "description": "GPT-5.6 Sol Fast (Internal only) (Experimental) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 922K tokens of context.",
+                    "cost": "high",
+                    "supportedReasoningEfforts": [
+                        "none",
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 272000,
+                        "long_context": 922000
+                    }
+                },
+                {
+                    "name": "gemini-4-neon",
+                    "description": "Gemini 4 Neon (Google) through GitHub Copilot — balanced everyday model; up to 983K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 200000,
+                        "long_context": 983040
+                    }
+                },
+                {
+                    "name": "gemini-4-hydrogen",
+                    "description": "Gemini 4 Hydrogen (Google) through GitHub Copilot — balanced everyday model; up to 983K tokens of context.",
+                    "cost": "medium",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "defaultReasoningEffort": "medium"
+                },
+                {
+                    "name": "gemini-4-carbon",
+                    "description": "Gemini 4 Carbon (Google) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 936K tokens of context.",
+                    "cost": "high",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
                         "default": 200000,
                         "long_context": 936000
+                    }
+                },
+                {
+                    "name": "gemini-4-argon",
+                    "description": "Gemini 4 Argon (Google) through GitHub Copilot — strongest reasoning for hard, long tasks; up to 983K tokens of context.",
+                    "cost": "high",
+                    "supportedReasoningEfforts": [
+                        "low",
+                        "medium",
+                        "high"
+                    ],
+                    "defaultReasoningEffort": "medium",
+                    "supportedContextTiers": [
+                        "default",
+                        "long_context"
+                    ],
+                    "defaultContextTier": "default",
+                    "contextWindowSizes": {
+                        "default": 200000,
+                        "long_context": 983040
                     }
                 }
             ],
