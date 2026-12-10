@@ -190,6 +190,14 @@ start_portal() {
     fi
     export GIT_AUTHOR_NAME="PilotSwarm agent" GIT_AUTHOR_EMAIL=agent@pilotswarm.invalid
     export GIT_COMMITTER_NAME="PilotSwarm agent" GIT_COMMITTER_EMAIL=agent@pilotswarm.invalid
+    # The workers' Copilot runtimes use the parent of this folder as their
+    # home. The default (~/.copilot/session-state) would hand local agents your
+    # own Copilot CLI configuration: its MCP servers, plugins and sessions.
+    export SESSION_STATE_DIR="${SESSION_STATE_DIR:-$LOCAL_DIR/copilot/session-state}"
+    # The portal keeps artifacts (uploaded packages, session files) here; the
+    # workers read them beside SESSION_STATE_DIR, so both must agree.
+    export ARTIFACT_DIR="${ARTIFACT_DIR:-$(dirname "$SESSION_STATE_DIR")/artifacts}"
+    mkdir -p "$SESSION_STATE_DIR" "$ARTIFACT_DIR"
     PORT="$PORT" ./scripts/portal-start.sh local --port "$PORT"
 }
 

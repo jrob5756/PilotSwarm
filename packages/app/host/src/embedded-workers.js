@@ -13,6 +13,11 @@ export async function startEmbeddedWorkers({ count, store, testOptions }) {
 
     const pluginDirs = getPluginDirsFromEnv();
     const sessionStateDir = process.env.SESSION_STATE_DIR || path.join(os.homedir(), ".copilot", "session-state");
+    const agentPackagesEnabled = !["0", "false", "off", "no"].includes((process.env.PILOTSWARM_AGENT_PACKAGES || "").trim().toLowerCase());
+    const agentPackagesRefreshMs = (() => {
+        const n = Number.parseInt(process.env.PILOTSWARM_AGENT_PACKAGES_REFRESH_MS || "", 10);
+        return Number.isFinite(n) ? n : undefined;
+    })();
     const originalConsole = {
         log: console.log,
         warn: console.warn,
@@ -51,6 +56,15 @@ export async function startEmbeddedWorkers({ count, store, testOptions }) {
                 // unless HORIZON_DATABASE_URL is set, so default deployments are
                 // unaffected (plain PgFactStore).
                 ...horizonConfigFromEnv(),
+                // Registry agent packages, as on the headless worker
+                // (examples/worker.js): on unless PILOTSWARM_AGENT_PACKAGES=0.
+                // Each in-process worker gets its own install cache.
+                ...(agentPackagesEnabled ? {
+                    agentPackages: {
+                        cacheDir: path.join(process.env.PILOTSWARM_AGENT_PACKAGES_DIR || path.join(path.dirname(sessionStateDir), "agent-packages"), `local-${index}`),
+                        refreshIntervalMs: agentPackagesRefreshMs,
+                    },
+                } : {}),
                 ...(testOptions ? { testOptions } : {}),
             });
 

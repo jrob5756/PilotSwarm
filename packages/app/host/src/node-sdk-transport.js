@@ -641,8 +641,10 @@ export class NodeSdkTransport {
     resolveSessionCreationMetadata() {
         if (this.workers.length > 0) {
             const firstWorker = this.workers[0];
+            // Registry package agents (they carry packageId) are not baked: listing them here would reserve their
+            // names and refuse every later version of their own package.
             const creatableAgents = Array.isArray(firstWorker?.loadedAgents)
-                ? firstWorker.loadedAgents.map((agent) => normalizeCreatableAgent(agent)).filter(Boolean)
+                ? firstWorker.loadedAgents.filter((agent) => !agent?.packageId).map((agent) => normalizeCreatableAgent(agent)).filter(Boolean)
                 : [];
             return {
                 sessionPolicy: firstWorker?.sessionPolicy || null,

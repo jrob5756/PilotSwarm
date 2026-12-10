@@ -93,3 +93,15 @@ test("creatable agents carry BOTH splash and splashMobile", () => {
     assert.match(agent.splash, /DESKTOP-ART-WIDE/);
     assert.match(agent.splashMobile, /MOBILE-ART/, "splashMobile must survive normalizeCreatableAgent");
 });
+test("embedded workers: registry package agents are not listed as baked agents", async () => {
+    const { NodeSdkTransport } = await import("../src/node-sdk-transport.js");
+    const worker = {
+        sessionPolicy: null,
+        loadedAgents: [
+            { name: "deepwiki", description: "Baked", prompt: "baked" },
+            { name: "repo-monitor", description: "From a package", prompt: "package", packageId: "pkg-1", namespace: "repo-monitors" },
+        ],
+    };
+    const metadata = NodeSdkTransport.prototype.resolveSessionCreationMetadata.call({ workers: [worker] });
+    assert.deepEqual(metadata.creatableAgents.map((agent) => agent.name), ["deepwiki"]);
+});

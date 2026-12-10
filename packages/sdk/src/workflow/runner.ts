@@ -476,7 +476,9 @@ export async function runScriptNode(request: RunScriptNodeRequest): Promise<RunS
         server.listen(0, "127.0.0.1", () => resolve());
     });
     const port = (server.address() as AddressInfo).port;
-    const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "pilotswarm-script-"));
+    // The real path: on macOS the temp folder is under /var, a link to /private/var, and the permission model refuses
+    // the script's own module loader when it resolves that link outside the granted folder (ERR_ACCESS_DENIED on /var).
+    const workDir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "pilotswarm-script-"));
 
     try {
         const scriptPath = path.join(workDir, "script.mjs");

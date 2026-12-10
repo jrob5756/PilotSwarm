@@ -489,7 +489,7 @@ scripts/local-pilotswarm.sh logs      # follow the portal and repo service logs
 |---|---|
 | PostgreSQL | The `pilotswarm-pg` container (`DATABASE_URL` in `.env`). `up` starts it when it is stopped. |
 | Portal | `http://localhost:3001` with dev sign-in (`PORTAL_AUTH_PROVIDER=dev`): pick Ada (admin), Alice, Bob, Carol or Dave. Ownership is enforced, as in the release environment. |
-| Workers | Two, inside the portal process (`WORKERS=2`). They load the workspaces example through `PILOTSWARM_EXTENSION_MODULES`. |
+| Workers | Two, inside the portal process (`WORKERS=2`). They load the workspaces example through `PILOTSWARM_EXTENSION_MODULES`. Their Copilot runtimes keep state under `~/pilotswarm-local/copilot` (`SESSION_STATE_DIR`), never your own `~/.copilot`, so local agents do not get your Copilot CLI's MCP servers or plugins. |
 | Workspaces | The reference setup in `packages/sdk/examples/repo-workspaces/`: its repo service on `127.0.0.1:8080`, and plain folders under `~/pilotswarm-local/ws` (`a`, `shared`, `home`) in place of the NFS exports. |
 | Workspace tab | The side pane's Workspace tab reads and writes the same folders: the portal gets `PORTAL_WORKSPACE_ROOTS` for them. File limit: `PORTAL_WORKSPACE_MAX_FILE_MB` (default 20). |
 | Canvas apps (canvas-ws) | Canvas apps may run the git commands their agent declared: `PORTAL_CANVAS_COMMANDS_RUNNER=local`. The Azure GitOps deployment sets it too when `WORKSPACES_ENABLED=true`. The program runs as the portal's own user, so turn it on only where you trust the people who sign in. |
